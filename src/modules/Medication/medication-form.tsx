@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import { database, auth } from '../../Firebase/config'
-import { addDoc, collection, getDoc, doc } from 'firebase/firestore'
+import { addDoc, collection, } from 'firebase/firestore'
 import { useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -24,7 +24,6 @@ const MedicationForm = ({
   const [medStart, setMedStart] = useState('')
   const [medEnddate, setMedEnddate] = useState('')
   const [customMed, setCustomMed] = useState('')
-  const [reminderTime, setReminderTime] = useState('')
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
@@ -58,18 +57,6 @@ const MedicationForm = ({
     const user = auth?.currentUser
     if (!user) return
 
-    const tokenDocRef = doc(database, 'fcm_tokens', user.uid)
-    const tokenSnapshot = await getDoc(tokenDocRef)
-    const fcmToken = tokenSnapshot.exists() ? tokenSnapshot.data().token : null
-
-    if (!fcmToken) {
-      toast.error('Please enable notifications using the bell icon first.')
-      return
-    }
-    const combinedScheduledTime = reminderTime
-      ? `${medStart}T${reminderTime}`
-      : null
-
     addMed({
       userId: user.uid,
       medName,
@@ -83,9 +70,7 @@ const MedicationForm = ({
       medNotes,
       isActive: true,
       isTaken: false,
-      reminderMins: reminderTime,
-      fcmToken,
-      scheduledNotificationTime: combinedScheduledTime,
+      nextNotificationTime: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
       notificationStatus: 'pending',
     })
   }
@@ -244,7 +229,7 @@ const MedicationForm = ({
               />
             </div>
           </div>
-          <div className="flex-1 flex flex-col">
+          {/* <div className="flex-1 flex flex-col">
             <label className="text-sm font-medium mb-1">
               {' '}
               {t('reminderTime')}
@@ -256,7 +241,7 @@ const MedicationForm = ({
               required
               onChange={(e) => setReminderTime(e.target.value)}
             />
-          </div>
+          </div> */}
 
           {/* Notes */}
           <div className="flex flex-col">
@@ -272,13 +257,13 @@ const MedicationForm = ({
             <button
               type="submit"
               disabled={
-                !medName &&
-                !medDose &&
-                !medInteractions &&
-                !medUnit &&
+                !medName ||
+                !medDose ||
+                !medInteractions ||
+                !medUnit ||
                 isPending
               }
-              className="bg-[#48a5fc] hover:opacity-50 text-white rounded-md p-1 grow transition-colors duration-200 disabled:opacity-50"
+              className="bg-[#48a5fc] hover:opacity-20 text-white rounded-md p-1 grow transition-colors duration-200 disabled:opacity-50"
             >
               {isPending ? (
                 <span> {t('adding')}</span>

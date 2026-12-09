@@ -24,7 +24,7 @@ const EnableNotification = () => {
             updatedAt: serverTimestamp(),
           })
         }
-        console.log(permission, currentToken)
+        // console.log(permission, currentToken)
       } catch (error) {
         console.error('An error occurred while retrieving token. ', error)
       }

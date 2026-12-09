@@ -30,6 +30,7 @@ const MedDetails = ({ med, setIsOpen }: {setIsOpen:(value:Medication)=>void, med
       await updateDoc(doc(database, 'medications', med?.id ?? ''), {
         userId,
         isTaken: true,
+        notificationStatus: 'completed',
         updatedAt: new Date().toISOString(),
       })
     },

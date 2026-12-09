@@ -5,7 +5,7 @@ importScripts(
   'https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js',
 )
 
-const firebaseMessaging = initializeApp({
+ firebase.initializeApp({
   apiKey: 'AIzaSyACMVqooq_nGbVbGYXsl9Mbp-TfDtny268',
   authDomain: 'drugly-215ad.firebaseapp.com',
   projectId: 'drugly-215ad',
@@ -15,13 +15,13 @@ const firebaseMessaging = initializeApp({
   measurementId: 'G-JGFE29HDY4',
 })
 
-const messaging = getMessaging(firebaseMessaging)
+const messaging = firebase.messaging()
 
-onBackgroundMessage(messaging, (payload) => {
-  console.log(
-    '[firebase-messaging-sw.js] Received background message ',
-    payload,
-  )
+messaging.onBackgroundMessage(messaging, (payload) => {
+  // console.log(
+  //   '[firebase-messaging-sw.js] Received background message ',
+  //   payload,
+  // )
   // Customize notification here
   const notificationTitle = payload.notification.title
   const notificationOptions = {

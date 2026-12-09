@@ -31,7 +31,7 @@ export type CreateMedicationInput = {
   isActive: boolean;
   isTaken: boolean;
   reminderMins?: string;
-  fcmToken:string;
-  scheduledNotificationTime?: string | null;
+  fcmToken?:string;
+  nextNotificationTime?: string | null;
   notificationStatus: string;
 };
