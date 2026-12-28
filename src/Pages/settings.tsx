@@ -48,7 +48,7 @@ const Settings = () => {
   return (
     <section className="lg:ml-58 pt-18 lg:pt-14 px-4 text-sm">
       <div className="py-5">
-        <h2 className="text-2xl">{t("settings")}</h2>
+        <h2 className="text-2xl">{t('settings')}</h2>
         <span className="text-[#bdbdbd]">{t('manageAccount')}</span>
       </div>
       <div className="pt-5 pb-3 px-4 rounded-xl bg-white border border-gray-200">
@@ -140,6 +140,7 @@ const Settings = () => {
             <option value="en"> {t('english')}</option>
             <option value="fr">{t('french')}</option>
             <option value="es">{t('spanish')}</option>
+            <option value="pt">{t('portuguese')}</option>
           </select>
         </div>
       </div>
